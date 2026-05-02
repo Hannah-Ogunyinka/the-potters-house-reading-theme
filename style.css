@@ -1,0 +1,937 @@
+/*
+Theme Name: The Potters House Reading
+Theme URI: https://thepottershousereadingchurch.org
+Author: The Potters House Church Reading
+Description: Bold, faith-forward block theme for The Potters House Church Reading.
+Version: 1.0.0
+Requires at least: 6.4
+Tested up to: 6.7
+Requires PHP: 8.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: the-potters-house-reading
+Tags: block-theme, full-site-editing, church, bold, high-contrast
+*/
+
+/* ============================================================
+   CSS Custom Properties
+   ============================================================ */
+:root {
+  --white: #ffffff;
+  --black: #111111;
+  --red: #d42020;
+  --grey-lt: #f5f5f5;
+  --grey-mid: #e0e0e0;
+  --muted: #888888;
+  --dark-blk: #1a1a1a;
+  --font-h: "Bebas Neue", sans-serif;
+  --font-b: "DM Sans", sans-serif;
+  --nav-h: 72px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --content-w: 800px;
+  --wide-w: 1280px;
+}
+
+/* ============================================================
+   Reduced Motion
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .animate-on-scroll,
+  .fade-up,
+  .slide-in-left {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ============================================================
+   Base / Reset
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--font-b);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ============================================================
+   Keyframes
+   ============================================================ */
+@keyframes pillar-down {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes fade-up-anim {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes grid-reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ============================================================
+   Scroll-reveal animations
+   ============================================================ */
+.animate-on-scroll,
+.fade-up,
+.slide-in-left {
+  opacity: 0;
+  transition:
+    opacity 0.65s var(--ease),
+    transform 0.65s var(--ease);
+}
+
+.fade-up {
+  transform: translateY(28px);
+}
+.slide-in-left {
+  transform: translateX(-32px);
+}
+
+.animate-on-scroll.is-visible,
+.fade-up.is-visible,
+.slide-in-left.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Editor override — always visible in editor */
+.editor-styles-wrapper .animate-on-scroll,
+.editor-styles-wrapper .fade-up,
+.editor-styles-wrapper .slide-in-left {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* ============================================================
+   Typography helpers
+   ============================================================ */
+.font-display {
+  font-family: var(--font-h);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1;
+  letter-spacing: 0.001em;
+}
+
+.overline {
+  font-family: var(--font-b);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--red);
+  display: block;
+  margin-bottom: 1.2rem;
+}
+
+/* ============================================================
+   Header / Navigation
+   ============================================================ */
+/* .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--white);
+  border-bottom: 1px solid var(--grey-mid);
+  height: var(--nav-h);
+} */
+
+.site-header .wp-block-group {
+  align-items: center;
+}
+
+/* Nav links */
+.wp-block-navigation .wp-block-navigation-item__content {
+  font-family: var(--font-b);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.wp-block-navigation .wp-block-navigation-item__content:hover {
+  color: var(--black);
+}
+
+/* Site title as logo */
+.wp-block-site-title a {
+  font-family: var(--font-h) !important;
+  font-size: 20px !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase;
+  color: var(--black) !important;
+  text-decoration: none !important;
+  line-height: 1;
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+
+/* Primary button — solid black → red on hover */
+.wp-block-button.btn-primary .wp-block-button__link,
+.btn-primary .wp-block-button__link {
+  font-family: var(--font-b) !important;
+  font-weight: 700 !important;
+  font-size: 12px !important;
+  letter-spacing: 0.22em !important;
+  text-transform: uppercase !important;
+  color: var(--white) !important;
+  background: var(--black) !important;
+  border: 2px solid var(--black) !important;
+  border-radius: 0 !important;
+  padding: 14px 28px !important;
+  text-decoration: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    transform 0.2s var(--ease) !important;
+}
+.wp-block-button.btn-primary .wp-block-button__link:hover,
+.btn-primary .wp-block-button__link:hover {
+  background: var(--red) !important;
+  border-color: var(--red) !important;
+  transform: translateY(-2px);
+}
+
+/* Secondary button — underline only */
+.wp-block-button.btn-secondary .wp-block-button__link,
+.btn-secondary .wp-block-button__link {
+  font-family: var(--font-b) !important;
+  font-weight: 600 !important;
+  font-size: 12px !important;
+  letter-spacing: 0.22em !important;
+  text-transform: uppercase !important;
+  color: var(--black) !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 2px solid var(--black) !important;
+  border-radius: 0 !important;
+  padding: 14px 0 !important;
+  text-decoration: none !important;
+  transition:
+    color 0.2s,
+    border-color 0.2s !important;
+}
+.wp-block-button.btn-secondary .wp-block-button__link:hover,
+.btn-secondary .wp-block-button__link:hover {
+  color: var(--red) !important;
+  border-color: var(--red) !important;
+}
+
+/* Nav CTA button (in header) */
+.nav-cta-btn .wp-block-button__link {
+  font-family: var(--font-b) !important;
+  font-weight: 700 !important;
+  font-size: 11px !important;
+  letter-spacing: 0.22em !important;
+  text-transform: uppercase !important;
+  color: var(--white) !important;
+  background: var(--black) !important;
+  border: 2px solid var(--black) !important;
+  border-radius: 0 !important;
+  padding: 10px 22px !important;
+  text-decoration: none !important;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    transform 0.2s var(--ease) !important;
+}
+.nav-cta-btn .wp-block-button__link:hover {
+  background: var(--red) !important;
+  border-color: var(--red) !important;
+  transform: translateY(-1px);
+}
+
+/* Button on dark background — white version */
+.btn-dark-bg .wp-block-button__link {
+  color: var(--white) !important;
+  background: transparent !important;
+  border: 2px solid var(--white) !important;
+  border-radius: 0 !important;
+  font-family: var(--font-b) !important;
+  font-weight: 700 !important;
+  font-size: 12px !important;
+  letter-spacing: 0.22em !important;
+  text-transform: uppercase !important;
+  padding: 14px 28px !important;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s !important;
+}
+.btn-dark-bg .wp-block-button__link:hover {
+  background: var(--red) !important;
+  border-color: var(--red) !important;
+}
+
+/* ============================================================
+   Hero Section
+   ============================================================ */
+.hero-section {
+  position: relative;
+  min-height: 80svh;
+  overflow: hidden;
+
+  /* Drive the 60/40 split via CSS — NOT WordPress flex layout,
+     so the block editor's own alignment controls are not overridden */
+  display: grid !important;
+  grid-template-columns: 60% 40%;
+  align-items: stretch !important;
+  flex-wrap: unset !important;
+}
+
+/* Prevent WordPress core is-layout-flex from centering hero children */
+.hero-section.is-layout-flex,
+.hero-section.is-layout-flow {
+  display: grid !important;
+  grid-template-columns: 60% 40%;
+  align-items: stretch !important;
+  flex-wrap: unset !important;
+}
+
+/* Left column: stack children top-to-bottom, aligned to the start (left) */
+.hero-left-col {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: flex-start !important; /* left-align all children */
+}
+
+/* Prevent WordPress injecting align-items:center on the left col */
+.hero-left-col.is-layout-flex {
+  align-items: flex-start !important;
+  flex-wrap: nowrap !important;
+}
+
+/* Right dark panel fills its grid cell */
+.hero-right-panel {
+  min-height: 100%;
+}
+
+@media (max-width: 900px) {
+  .hero-section,
+  .hero-section.is-layout-flex {
+    grid-template-columns: 1fr !important;
+  }
+  .hero-right-panel {
+    min-height: 50vh;
+  }
+  .hero-left-col {
+    padding-top: 6rem !important;
+  }
+}
+
+/* Red vertical pillar */
+.hero-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 6px;
+  background: var(--red);
+  transform-origin: top;
+  animation: pillar-down 0.9s 0.1s var(--ease) forwards;
+  z-index: 10;
+  transform: scaleY(0);
+}
+
+.hero-left-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(120px, 14vh, 160px) clamp(40px, 7vw, 100px) 5rem
+    clamp(48px, 7vw, 100px);
+}
+
+.hero-headline {
+  font-family: var(--font-h) !important;
+  font-size: clamp(50px, 7.4vw, 180px) !important;
+  line-height: 1 !important;
+  letter-spacing: 0.001em !important;
+  text-transform: uppercase !important;
+  color: var(--black) !important;
+  margin-bottom: 0.2em !important;
+}
+
+.hero-headline .red-word {
+  color: var(--red);
+}
+
+.hero-desc {
+  font-family: var(--font-b);
+  font-weight: 300;
+  font-size: clamp(14px, 1.3vw, 17px);
+  line-height: 1.75;
+  color: #555;
+  max-width: 420px;
+  margin-bottom: 1.4rem;
+}
+
+.hero-overline {
+  font-family: var(--font-b);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--red);
+  display: block;
+  margin-bottom: 1.5rem;
+  animation: fade-in 0.5s 0.4s var(--ease) forwards;
+  opacity: 0;
+}
+
+.service-strip {
+  margin-top: 2rem;
+  padding-top: 1.8rem;
+  border-top: 1px solid var(--grey-mid);
+  display: flex;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.svc {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.svc-label {
+  font-family: var(--font-b);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.svc-val {
+  font-family: var(--font-h);
+  font-size: 18px;
+  letter-spacing: 0.05em;
+  color: var(--black);
+}
+
+.svc-val .red-time {
+  color: var(--red);
+}
+
+/* Right dark architectural panel */
+.hero-right-panel {
+  background: var(--dark-blk) !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-right-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+  animation: grid-reveal 1s 0.8s ease forwards;
+  opacity: 0;
+  z-index: 1;
+}
+
+.cross-motif {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120px;
+  height: 120px;
+  z-index: 2;
+}
+
+.cross-motif::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 3px;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--red) 20%,
+    var(--red) 80%,
+    transparent 100%
+  );
+}
+
+.cross-motif::after {
+  content: "";
+  position: absolute;
+  top: 35%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 70%;
+  height: 3px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    var(--red) 20%,
+    var(--red) 80%,
+    transparent 100%
+  );
+}
+
+.verse-block-inner {
+  position: absolute;
+  bottom: 6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  text-align: center;
+  z-index: 3;
+}
+
+.verse-text-display {
+  font-family: var(--font-h);
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.3;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.verse-ref-display {
+  font-family: var(--font-b);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* ============================================================
+   Section Headings
+   ============================================================ */
+.section-heading {
+  font-family: var(--font-h) !important;
+  font-size: clamp(36px, 5vw, 80px) !important;
+  line-height: 1.05 !important;
+  letter-spacing: 0.02em !important;
+  text-transform: uppercase !important;
+  margin-bottom: 0.5em !important;
+}
+
+.section-heading-white {
+  color: var(--white) !important;
+}
+
+.section-heading-dark {
+  color: var(--black) !important;
+}
+
+.section-subheading {
+  font-family: var(--font-b);
+  font-size: clamp(15px, 1.5vw, 18px);
+  line-height: 1.75;
+  color: #555;
+  max-width: 580px;
+  margin-bottom: 2rem;
+}
+
+/* ============================================================
+   Dark Section Page Header
+   ============================================================ */
+.page-hero {
+  background: var(--dark-blk) !important;
+  padding: 6rem clamp(24px, 5vw, 72px) 4rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 6px;
+  background: var(--red);
+}
+
+.page-hero-heading {
+  font-family: var(--font-h) !important;
+  font-size: clamp(48px, 7vw, 110px) !important;
+  line-height: 1 !important;
+  color: var(--white) !important;
+  letter-spacing: 0.02em !important;
+  text-transform: uppercase !important;
+}
+
+/* ============================================================
+   Cards — Equal Height
+   ============================================================ */
+.cards-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  align-items: stretch;
+}
+
+.ministry-card,
+.event-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 1px solid var(--grey-mid);
+  padding: 2rem;
+}
+
+.ministry-card-dark {
+  background: #242424;
+  border-color: #333;
+  color: var(--white);
+}
+
+.event-card-image {
+  height: 180px;
+  width: 100%;
+  background: var(--dark-blk);
+  margin-bottom: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.event-card-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #d42020 0%, #1a1a1a 100%);
+  opacity: 0.8;
+}
+
+.event-card-title {
+  font-family: var(--font-h);
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+
+.event-card-date {
+  font-family: var(--font-b);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.ministry-card-icon {
+  width: 48px;
+  height: 3px;
+  background: var(--red);
+  margin-bottom: 1.5rem;
+}
+
+.ministry-card-title {
+  font-family: var(--font-h);
+  font-size: 28px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--black);
+  margin-bottom: 1rem;
+}
+
+.ministry-card-body {
+  font-family: var(--font-b);
+  font-size: 15px;
+  line-height: 1.7;
+  color: #555;
+  flex: 1;
+}
+
+/* ============================================================
+   Beliefs Section
+   ============================================================ */
+.belief-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.2rem;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid var(--grey-mid);
+}
+
+.belief-item:first-of-type {
+  border-top: 1px solid var(--grey-mid);
+}
+
+.belief-bullet {
+  width: 8px;
+  height: 8px;
+  background: var(--red);
+  border-radius: 50%;
+  margin-top: 0.55rem;
+  flex-shrink: 0;
+}
+
+.belief-text {
+  font-family: var(--font-b);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--black);
+}
+
+/* ============================================================
+   Service Times callout
+   ============================================================ */
+.service-callout {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  padding: 1.5rem 2rem;
+  background: var(--grey-lt);
+  border-left: 4px solid var(--red);
+  margin: 2rem 0;
+}
+
+.service-callout-item .label {
+  font-family: var(--font-b);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: block;
+}
+
+.service-callout-item .value {
+  font-family: var(--font-h);
+  font-size: 22px;
+  letter-spacing: 0.05em;
+  color: var(--black);
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.site-footer {
+  background: var(--dark-blk) !important;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.footer-logo {
+  font-family: var(--font-h);
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--white);
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: 1.5rem;
+}
+
+.footer-tagline {
+  font-family: var(--font-b);
+  font-size: 13px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.5);
+  max-width: 300px;
+  margin-bottom: 2rem;
+}
+
+.footer-nav-title {
+  font-family: var(--font-b);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--white);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.footer-nav-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.footer-nav-links a {
+  font-family: var(--font-b);
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.55);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-nav-links a:hover {
+  color: var(--red);
+}
+
+.footer-times {
+  font-family: var(--font-b);
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.55);
+  line-height: 1.8;
+}
+
+.footer-times strong {
+  color: var(--white);
+  font-weight: 600;
+}
+
+.footer-divider {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin: 2.5rem 0;
+}
+
+.footer-copyright {
+  font-family: var(--font-b);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.3);
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   Giving / Contact sections
+   ============================================================ */
+.bank-details-block {
+  background: var(--grey-lt);
+  border-left: 4px solid var(--red);
+  padding: 2rem 2.5rem;
+  margin: 2rem 0;
+}
+
+.bank-details-block p {
+  font-family: var(--font-b);
+  font-size: 15px;
+  line-height: 1.9;
+  color: var(--black);
+  margin: 0;
+}
+
+.bank-details-block strong {
+  font-weight: 600;
+  color: var(--black);
+}
+
+.contact-info-block {
+  background: var(--grey-lt);
+  border-left: 4px solid var(--red);
+  padding: 2rem 2.5rem;
+  margin: 2rem 0;
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 900px) {
+  .hero-section {
+    flex-direction: column;
+  }
+  .hero-right-panel {
+    min-height: 40vh;
+  }
+}
+
+@media (max-width: 600px) {
+  .service-strip {
+    gap: 1.5rem;
+  }
+  .cards-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   Utility
+   ============================================================ */
+.text-red {
+  color: var(--red) !important;
+}
+.text-white {
+  color: var(--white) !important;
+}
+.text-muted {
+  color: var(--muted) !important;
+}
+.text-upper {
+  text-transform: uppercase;
+}
+.no-margin {
+  margin: 0 !important;
+}
+
+.red-accent-bar {
+  width: 60px;
+  height: 4px;
+  background: var(--red);
+  margin-bottom: 1.5rem;
+}
