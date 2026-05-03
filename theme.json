@@ -57,7 +57,7 @@
       "wideSize": "1280px"
     },
     "spacing": {
-      "customSpacingSize": true,
+      "defaultSpacingSizes": false,
       "spacingSizes": [
         {
           "name": "Small",
@@ -86,11 +86,51 @@
       "customFontSize": true,
       "fontFamilies": [
         {
+          "fontFace": [
+            {
+              "fontFamily": "Bebas Neue",
+              "fontStyle": "normal",
+              "fontWeight": "400",
+              "src": [ "file:./assets/fonts/bebas-neue/bebas-neue-400-normal.woff2" ]
+            }
+          ],
           "fontFamily": "'Bebas Neue', sans-serif",
           "name": "Bebas Neue",
           "slug": "bebas-neue"
         },
         {
+          "fontFace": [
+            {
+              "fontFamily": "DM Sans",
+              "fontStyle": "normal",
+              "fontWeight": "300",
+              "src": [ "file:./assets/fonts/dm-sans/dm-sans-300-normal.woff2" ]
+            },
+            {
+              "fontFamily": "DM Sans",
+              "fontStyle": "normal",
+              "fontWeight": "400",
+              "src": [ "file:./assets/fonts/dm-sans/dm-sans-400-normal.woff2" ]
+            },
+            {
+              "fontFamily": "DM Sans",
+              "fontStyle": "normal",
+              "fontWeight": "500",
+              "src": [ "file:./assets/fonts/dm-sans/dm-sans-500-normal.woff2" ]
+            },
+            {
+              "fontFamily": "DM Sans",
+              "fontStyle": "normal",
+              "fontWeight": "600",
+              "src": [ "file:./assets/fonts/dm-sans/dm-sans-600-normal.woff2" ]
+            },
+            {
+              "fontFamily": "DM Sans",
+              "fontStyle": "normal",
+              "fontWeight": "700",
+              "src": [ "file:./assets/fonts/dm-sans/dm-sans-700-normal.woff2" ]
+            }
+          ],
           "fontFamily": "'DM Sans', sans-serif",
           "name": "DM Sans",
           "slug": "dm-sans"

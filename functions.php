@@ -8,23 +8,22 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 if ( ! function_exists( 'tphr_setup' ) ) {
-	function tphr_setup() {
+function tphr_setup() {
 		load_theme_textdomain( 'the-potters-house-reading', get_template_directory() . '/languages' );
 
-		add_theme_support( 'title-tag' );
-		add_theme_support( 'post-thumbnails' );
-		add_theme_support( 'editor-styles' );
-		add_theme_support( 'wp-block-styles' );
-		add_theme_support( 'align-wide' );
-		add_theme_support( 'responsive-embeds' );
-		add_theme_support(
-			'html5',
-			[ 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script' ]
-		);
+	add_theme_support( 'title-tag' );
+	add_theme_support( 'post-thumbnails' );
+	add_theme_support( 'editor-styles' );
+	add_theme_support( 'wp-block-styles' );
+	add_theme_support( 'align-wide' );
+	add_theme_support( 'responsive-embeds' );
+	add_theme_support(
+		'html5',
+		[ 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script' ]
+	);
 
 		add_editor_style( [
 			'./style.css',
-			'./assets/css/editor-style.css',
 		] );
 
 		remove_theme_support( 'core-block-patterns' );
@@ -33,20 +32,13 @@ if ( ! function_exists( 'tphr_setup' ) ) {
 add_action( 'after_setup_theme', 'tphr_setup' );
 
 /**
- * Enqueue Google Fonts and theme stylesheet.
+ * Enqueue theme stylesheet.
  */
 function tphr_enqueue_assets() {
 	wp_enqueue_style(
-		'tphr-google-fonts',
-		'https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap',
-		[],
-		null
-	);
-
-	wp_enqueue_style(
 		'tphr-style',
 		get_stylesheet_uri(),
-		[ 'tphr-google-fonts' ],
+		[],
 		wp_get_theme()->get( 'Version' )
 	);
 }
@@ -56,7 +48,7 @@ add_action( 'wp_enqueue_scripts', 'tphr_enqueue_assets' );
  * Load custom block styles only when the block is used.
  */
 function tphr_enqueue_block_styles() {
-	$files = glob( get_template_directory() . '/assets/styles/*.css' );
+	$files = glob( get_template_directory() . '/assets/styles/*.css' ) ?: [];
 	foreach ( $files as $file ) {
 		$filename   = basename( $file, '.css' );
 		$block_name = str_replace( 'core-', 'core/', $filename );
