@@ -374,6 +374,11 @@ img {
   min-height: 100%;
 }
 
+.wp-block-fading-slider-block-fading-image-slider,
+.wp-block-fading-slider-block-fading-image-slider .slider-container {
+  height: 100%;
+}
+
 @media (max-width: 900px) {
   .hero-section,
   .hero-section.is-layout-flex {
