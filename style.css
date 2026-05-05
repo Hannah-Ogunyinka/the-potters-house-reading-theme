@@ -359,7 +359,7 @@ img {
 .hero-left-col {
   display: flex !important;
   flex-direction: column !important;
-  justify-content: center !important;
+  justify-content: flex-start !important;
   align-items: flex-start !important; /* left-align all children */
 }
 
@@ -387,9 +387,6 @@ img {
   .hero-right-panel {
     min-height: 50vh;
   }
-  .hero-left-col {
-    padding-top: 6rem !important;
-  }
 }
 
 /* Red vertical pillar */
@@ -411,8 +408,8 @@ img {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: clamp(120px, 14vh, 160px) clamp(40px, 7vw, 100px) 5rem
-    clamp(48px, 7vw, 100px);
+  /* padding: clamp(120px, 14vh, 160px) clamp(40px, 7vw, 100px) 5rem
+    clamp(48px, 7vw, 100px); */
 }
 
 .hero-headline {
@@ -488,7 +485,7 @@ img {
 
 /* Right dark architectural panel */
 .hero-right-panel {
-  background: var(--dark-blk) !important;
+  /* background: var(--dark-blk) !important; */
   position: relative;
   overflow: hidden;
 }
@@ -552,7 +549,7 @@ img {
 
 .verse-block-inner {
   position: absolute;
-  bottom: 6rem;
+  bottom: 0;
   left: 50%;
   transform: translateX(-50%);
   width: 100%;
@@ -912,6 +909,256 @@ img {
   }
   .cards-row {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================
+   Introducing Jesus Section
+   ============================================================ */
+.introducing-jesus-section {
+  position: relative;
+  min-height: 88svh;
+  background: #F5F0E8;
+  overflow: hidden;
+  padding: clamp(80px, 11vh, 140px) clamp(48px, 7vw, 100px) clamp(60px, 9vh, 100px);
+  display: flex;
+  align-items: flex-end;
+}
+
+/* Red progress bar — left edge, grows top-to-bottom on scroll */
+.ij-progress-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 100%;
+  background: var(--red);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 1.8s var(--ease);
+  z-index: 10;
+}
+
+.introducing-jesus-section.is-visible .ij-progress-bar {
+  transform: scaleY(1);
+}
+
+/* City streak — positioned background texture */
+.ij-citystreak {
+  position: absolute;
+  top: 0;
+  right: -2%;
+  width: 68%;
+  max-width: 920px;
+  opacity: 0.9;
+  z-index: 0;
+  pointer-events: none;
+  object-fit: contain;
+  object-position: top right;
+}
+
+/* Left portrait photo */
+.ij-photo-left {
+  position: absolute;
+  top: clamp(60px, 9vh, 120px);
+  left: clamp(48px, 6vw, 100px);
+  width: clamp(140px, 15vw, 230px);
+  z-index: 3;
+  box-shadow: 8px 8px 0 var(--black);
+  line-height: 0;
+}
+
+.ij-photo-left img,
+.ij-photo-right img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Bottom-right worship photo */
+.ij-photo-right {
+  position: absolute;
+  bottom: 0;
+  right: clamp(40px, 4vw, 72px);
+  width: clamp(180px, 21vw, 310px);
+  z-index: 3;
+  box-shadow: -6px 0 0 var(--red);
+  line-height: 0;
+}
+
+/* Main content wrapper */
+.ij-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+/* "INTRODUCING" heading — offset right past the left photo */
+.ij-introducing {
+  font-family: var(--font-h) !important;
+  font-size: clamp(40px, 5.2vw, 82px) !important;
+  line-height: 1 !important;
+  letter-spacing: 0.02em !important;
+  text-transform: uppercase !important;
+  color: var(--black) !important;
+  margin: 0 0 -0.06em !important;
+  padding-left: clamp(160px, 17vw, 255px);
+}
+
+/* "JESUS" heading — massive, full-width anchor */
+.ij-jesus {
+  font-family: var(--font-h) !important;
+  font-size: clamp(110px, 20vw, 280px) !important;
+  line-height: 0.88 !important;
+  letter-spacing: 0.01em !important;
+  text-transform: uppercase !important;
+  color: var(--black) !important;
+  margin: 0 0 0.18em !important;
+}
+
+/* Per-letter animation spans */
+.ij-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.38s ease,
+    transform 0.38s var(--ease);
+  transition-delay: var(--letter-delay, 0ms);
+}
+
+.introducing-jesus-section.is-visible .ij-letter {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Tagline */
+.ij-tagline {
+  font-family: var(--font-b) !important;
+  font-size: clamp(9px, 1vw, 12px) !important;
+  letter-spacing: 0.24em !important;
+  text-transform: uppercase !important;
+  color: var(--black) !important;
+  font-weight: 500 !important;
+  margin: 0 0 1.4rem !important;
+}
+
+/* Button row */
+.ij-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.ij-btn-primary {
+  font-family: var(--font-b);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: var(--black);
+  border: 2px solid var(--black);
+  padding: 14px 28px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s var(--ease);
+}
+
+.ij-btn-primary:hover {
+  background: var(--red);
+  border-color: var(--red);
+  transform: translateY(-2px);
+}
+
+.ij-btn-secondary {
+  font-family: var(--font-b);
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--black);
+  background: transparent;
+  border-bottom: 2px solid var(--black);
+  padding: 14px 0;
+  text-decoration: none;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.ij-btn-secondary:hover {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+/* Red arrow decorations */
+.ij-arrow {
+  position: absolute;
+  pointer-events: none;
+  z-index: 4;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+  transition-delay: 0.9s;
+}
+
+.introducing-jesus-section.is-visible .ij-arrow {
+  opacity: 1;
+}
+
+.ij-arrow-1 {
+  width: clamp(60px, 7vw, 110px);
+  top: clamp(10px, 2vh, 30px);
+  left: clamp(160px, 17vw, 260px);
+}
+
+.ij-arrow-2 {
+  width: clamp(60px, 7vw, 110px);
+  bottom: clamp(100px, 14vh, 180px);
+  right: clamp(260px, 26vw, 390px);
+}
+
+/* Editor — always visible */
+.editor-styles-wrapper .ij-letter,
+.editor-styles-wrapper .ij-progress-bar,
+.editor-styles-wrapper .ij-arrow {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.editor-styles-wrapper .ij-progress-bar {
+  transform: scaleY(1) !important;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .introducing-jesus-section {
+    min-height: auto;
+    padding-top: clamp(60px, 8vh, 100px);
+    padding-bottom: clamp(40px, 6vh, 80px);
+  }
+  .ij-introducing {
+    padding-left: 0 !important;
+  }
+  .ij-photo-left,
+  .ij-photo-right {
+    display: none;
+  }
+  .ij-arrow {
+    display: none;
+  }
+  .ij-citystreak {
+    width: 100%;
+    right: 0;
+    opacity: 0.5;
+  }
+}
+
+@media (max-width: 600px) {
+  .ij-tagline {
+    font-size: 9px !important;
+    letter-spacing: 0.16em !important;
   }
 }
 

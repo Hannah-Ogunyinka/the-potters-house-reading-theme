@@ -32,6 +32,17 @@ function tphr_setup() {
 add_action( 'after_setup_theme', 'tphr_setup' );
 
 /**
+ * Register custom pattern category.
+ */
+function tphr_register_pattern_categories() {
+	register_block_pattern_category(
+		'tphr-sections',
+		[ 'label' => __( 'PHCR Sections', 'the-potters-house-reading' ) ]
+	);
+}
+add_action( 'init', 'tphr_register_pattern_categories' );
+
+/**
  * Enqueue theme stylesheet.
  */
 function tphr_enqueue_assets() {
@@ -74,14 +85,27 @@ function tphr_scroll_observer() {
 	<script>
 	(function () {
 	  if (typeof IntersectionObserver === 'undefined') return;
+
 	  var els = document.querySelectorAll('.animate-on-scroll, .fade-up, .slide-in-left');
-	  if (!els.length) return;
-	  var io = new IntersectionObserver(function (entries) {
-	    entries.forEach(function (e) {
-	      if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
-	    });
-	  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-	  els.forEach(function (el) { io.observe(el); });
+	  if (els.length) {
+	    var io = new IntersectionObserver(function (entries) {
+	      entries.forEach(function (e) {
+	        if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+	      });
+	    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+	    els.forEach(function (el) { io.observe(el); });
+	  }
+
+	  /* Introducing Jesus section — progress bar + letter animation */
+	  var ijSections = document.querySelectorAll('.introducing-jesus-section');
+	  if (ijSections.length) {
+	    var ijIo = new IntersectionObserver(function (entries) {
+	      entries.forEach(function (e) {
+	        if (e.isIntersecting) { e.target.classList.add('is-visible'); ijIo.unobserve(e.target); }
+	      });
+	    }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
+	    ijSections.forEach(function (el) { ijIo.observe(el); });
+	  }
 	})();
 	</script>
 	<?php
